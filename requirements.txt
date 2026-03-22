@@ -1,0 +1,4 @@
+flask
+PyMuPDF
+python-pptx
+openai

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI PDF/PPT Summarizer</title>
+    <style>
+      body { font-family: Arial, sans-serif; background: #f7f9fb; color: #1a1a1a; padding: 2rem; }
+      .container { max-width: 780px; margin: 0 auto; background: white; border-radius: 8px; padding: 1.8rem; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+      h1 { margin-top: 0; }
+      .message { margin: .8rem 0; padding: .8rem; border-left: 4px solid #2d5be3; background: #eef2ff; }
+      .error { color: #a43030; border-left-color: #c00; background: #ffecec; }
+      textarea { width: 100%; min-height: 170px; margin-top: .4rem; }
+      button { margin-top: 1rem; padding: .6rem 1rem; font-size: 1rem; background: #2d5be3; border: none; color: white; border-radius: 4px; }
+      small { display: block; margin-top: .4rem; color: #666; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>AI PDF/PPT Summarizer (Minimal)</h1>
+      <p>Upload a PDF or PPTX file and get a quick AI summary.</p>
+
+      {% if error %}
+      <div class="message error">{{ error }}</div>
+      {% endif %}
+
+      {% if summary %}
+      <div class="message">
+        <h3>Summary</h3>
+        <p>{{ summary }}</p>
+      </div>
+      <div class="message">
+        <h3>Raw text sample</h3>
+        <textarea readonly>{{ raw_text }}</textarea>
+      </div>
+      {% endif %}
+
+      <form method="post" action="/summarize" enctype="multipart/form-data">
+        <input type="file" name="document" accept=".pdf,.pptx,.ppt" required>
+        <button type="submit">Upload & Summarize</button>
+      </form>
+      <small>Ensure OPENAI_API_KEY environment variable is set before running.</small>
+    </div>
+  </body>
+</html>
